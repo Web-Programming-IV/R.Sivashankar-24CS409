@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: smart-library-backend
+    env: node
+    rootDir: Smart-Library-Management-System/backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: FINE_PER_DAY
+        value: 10
+      - key: DEFAULT_BORROW_DAYS
+        value: 14
+      - key: MAX_ACTIVE_BORROWS
+        value: 5
